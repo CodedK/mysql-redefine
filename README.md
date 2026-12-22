@@ -1,12 +1,12 @@
 # mysql-redefine
 
-Compatibility shim that redefines removed PHP `mysql_*` functions using `mysqli` on PHP 7+.
+Drop-in shim that redefines PHP's removed `mysql_*` functions on top of `mysqli` so old PHP scripts can still run on PHP 7+.
 
-Use this only as a temporary bridge for legacy codebases. Migrating directly to `mysqli` or PDO with prepared statements is safer and avoids legacy API quirks.
+Treat this as a temporary bridge while you migrate to `mysqli` or PDO with prepared statements. Running legacy `mysql_*` query patterns in production carries real security risks if the code isn't already sanitizing inputs carefully.
 
 ## Usage
 
-Download [mysql_redefine.php](mysql_redefine.php) and include it at the top of your entry script:
+Grab [mysql_redefine.php](mysql_redefine.php) and include it at the top of your entry script:
 
 ```php
 <?php
